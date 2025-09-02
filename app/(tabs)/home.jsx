@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import ScrollWrapper from "../../components/ScrollWrapper";
+import CardSkeleton from "../../components/skeleton";
 import SCREENS from "../../constants/screensConfig";
 
 export default function HomeScreen() {
@@ -25,8 +26,6 @@ export default function HomeScreen() {
       statusBarStyle="light-content"
       // contentContainerStyle={styles.container}
     >
-      <Text style={styles.header}>Welcome to Home Page</Text>
-
       <TouchableOpacity style={styles.button} onPress={handleGoToEmployees}>
         <Text style={styles.buttonText}>View All Employees</Text>
       </TouchableOpacity>
@@ -34,6 +33,13 @@ export default function HomeScreen() {
       <TouchableOpacity style={styles.button} onPress={goToProfile}>
         <Text style={styles.buttonText}>Go to Preview</Text>
       </TouchableOpacity>
+
+      <CardSkeleton />
+      <CardSkeleton />
+      <CardSkeleton />
+      <CardSkeleton />
+      <CardSkeleton />
+      <CardSkeleton />
     </ScrollWrapper>
   );
 }
