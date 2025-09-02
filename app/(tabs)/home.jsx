@@ -12,6 +12,12 @@ export default function HomeScreen() {
     });
   };
 
+  const goToProfile = () => {
+    router.push({
+      pathname: SCREENS?.TAB_PROFILE?.NAME // preview page inside tabs
+    });
+  };
+
   return (
     <ScrollWrapper
       bodyColor="#f8f9fa"
@@ -23,6 +29,10 @@ export default function HomeScreen() {
 
       <TouchableOpacity style={styles.button} onPress={handleGoToEmployees}>
         <Text style={styles.buttonText}>View All Employees</Text>
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.button} onPress={goToProfile}>
+        <Text style={styles.buttonText}>Go to Preview</Text>
       </TouchableOpacity>
     </ScrollWrapper>
   );
@@ -52,7 +62,8 @@ const styles = StyleSheet.create({
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.2,
-    shadowRadius: 4
+    shadowRadius: 4,
+    marginVertical: 10
   },
   buttonText: {
     color: "#fff",

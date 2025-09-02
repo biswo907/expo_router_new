@@ -1,10 +1,12 @@
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { StyleSheet, Text, View } from "react-native";
 import ScrollWrapper from "../../../components/ScrollWrapper";
+import CustomHeader from "../../../components/commonHeader";
 
 export default function EmployeeDetails() {
   const params = useLocalSearchParams(); // receive full object
   const { name, role, email, phone } = params;
+  const router = useRouter();
 
   return (
     <ScrollWrapper
@@ -13,7 +15,11 @@ export default function EmployeeDetails() {
       statusBarStyle="light-content"
       contentContainerStyle={styles.container}
     >
-      <Text style={styles.title}>Employee Details</Text>
+      <CustomHeader
+        title="Employee Details"
+        backgroundColor="#007bff"
+        onBackPress={() => router.back()}
+      />
       <View style={styles.card}>
         <Text style={styles.name}>
           {name}
@@ -33,7 +39,7 @@ export default function EmployeeDetails() {
 }
 
 const styles = StyleSheet.create({
-  container: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 40 },
+  container: { paddingHorizontal: 0, paddingTop: 0, paddingBottom: 40 },
   title: {
     fontSize: 28,
     fontWeight: "bold",

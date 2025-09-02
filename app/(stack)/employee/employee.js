@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 import ScrollWrapper from "../../../components/ScrollWrapper";
+import CustomHeader from "../../../components/commonHeader";
 
 const dummyEmployees = Array.from({ length: 20 }, (_, i) => ({
   id: String(i + 1),
@@ -32,7 +33,11 @@ export default function EmployeeList() {
       statusBarStyle="light-content"
       contentContainerStyle={styles.container}
     >
-      <Text style={styles.header}>Employee Directory</Text>
+      <CustomHeader
+        title="Employee Directory"
+        backgroundColor="#007bff"
+        onBackPress={() => router.back()}
+      />
       {dummyEmployees.map(item =>
         <TouchableOpacity
           key={item.id}
@@ -52,7 +57,7 @@ export default function EmployeeList() {
 }
 
 const styles = StyleSheet.create({
-  container: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 40 },
+  container: { paddingHorizontal: 0, paddingTop: 0, paddingBottom: 0 },
   header: {
     fontSize: 28,
     fontWeight: "bold",
